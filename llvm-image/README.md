@@ -1,0 +1,38 @@
+# View
+
+# Try
+  https://veefuse.com/en/cmusee/playground/llvm
+
+# Download & Self-deployment
+  X64
+  ``` bash
+  wget https://veefuse.com/release/cmusee-llvm-x64-3.1.2.tar.xz
+  docker load -i ./cmusee-llvm-x64-3.1.2.tar.xz
+  docker run -it -p 8890:8890 cmusee_llvm:3.1.2 /bin/bash
+  /root/run.sh # run inside the container
+  ```
+
+# Build image yourself
+  X64
+  ``` bash
+  wget https://veefuse.com/release/cmusee-linux-x64-3.1.2.tar.xz
+  tar xavf cmusee-linux-x64-3.1.2.tar.xz # extract
+  wget https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-22.1.8.tar.gz
+  tar xavf llvmorg-22.1.8.tar.gz # extract
+
+  docker build -t cmusee_llvm:3.1.2 .
+  docker run -it -p 8890:8890 cmusee_llvm:3.1.2 /bin/bash
+  /root/run.sh # run inside the container
+  ```
+  
+  Arm64
+  ``` bash
+  wget https://veefuse.com/release/cmusee-linux-arm64-3.1.2.tar.xz
+  tar xavf cmusee-linux-arm64-3.1.2.tar.xz # extract
+  wget https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-22.1.8.tar.gz
+  tar xavf llvmorg-22.1.8.tar.gz # extract
+
+  docker build -f ./Dockerfile-arm64 -t cmusee_llvm:3.1.2 .
+  docker run -it -p 8890:8890 cmusee_llvm:3.1.2 /bin/bash
+  /root/run.sh # run inside the container
+  ```
