@@ -1,0 +1,9 @@
+services:
+  cmusee-sqlite:
+    image: cmusee_sqlite:3.1.2
+    container_name: cmusee-sqlite
+    ports:
+      - "18895:8890"
+    cpus: 0.5
+    mem_limit: 256m
+    restart: "on-failure:30"

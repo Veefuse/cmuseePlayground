@@ -12,3 +12,4 @@
   - [curl](https://github.com/Veefuse/cmuseePlayground/tree/master/curl-image)
   - [flatbuffers](https://github.com/Veefuse/cmuseePlayground/tree/master/flatbuffers-image)
   - [llvm](https://github.com/Veefuse/cmuseePlayground/tree/master/llvm-image)
+  - [sqlite](https://github.com/Veefuse/cmuseePlayground/tree/master/sqlite-image)
