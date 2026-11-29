@@ -18,6 +18,9 @@ RUN mkdir build
 WORKDIR /root/build
 
 RUN cmake /root/llvm-project-llvmorg-22.1.8/llvm \
+    -DCMAKE_C_COMPILER=/root/cmusee-linux-arm64/bin/cmc \
+    -DCMAKE_CXX_COMPILER=/root/cmusee-linux-arm64/bin/cmc++ \
+    -DCMAKE_ASM_COMPILER=/root/cmusee-linux-arm64/bin/cmc \
     -DCMAKE_BUILD_TYPE=Release \
     -DLLVM_TARGETS_TO_BUILD=AArch64 \
     -DLLVM_PARALLEL_COMPILE_JOBS=16 \
@@ -28,8 +31,7 @@ RUN cmake /root/llvm-project-llvmorg-22.1.8/llvm \
     -DLLVM_INCLUDE_BENCHMARKS=OFF \
     -DLLVM_INCLUDE_EXAMPLES=OFF \
     -DLLVM_INCLUDE_DOCS=OFF \
-    -DLLVM_ENABLE_BINDINGS=OFF \
-    -DHAS_LOGF128=OFF
+    -DLLVM_ENABLE_BINDINGS=OFF
 
 RUN /root/cmusee-linux-arm64/bin/cmbuild -- make -j$(nproc) opt \
  && find . -name "*.o" -delete \

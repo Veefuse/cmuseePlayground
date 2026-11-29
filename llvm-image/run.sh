@@ -3,6 +3,9 @@
 cd /root/build
 
 # cmake /root/llvm-project-llvmorg-22.1.8/llvm \
+#     -DCMAKE_C_COMPILER=/root/cmusee-linux-x64/bin/cmc \
+#     -DCMAKE_CXX_COMPILER=/root/cmusee-linux-x64/bin/cmc++ \
+#     -DCMAKE_ASM_COMPILER=/root/cmusee-linux-x64/bin/cmc \
 #     -DCMAKE_BUILD_TYPE=Release \
 #     -DLLVM_TARGETS_TO_BUILD=X86 \
 #     -DLLVM_PARALLEL_COMPILE_JOBS=16 \
@@ -13,9 +16,7 @@ cd /root/build
 #     -DLLVM_INCLUDE_BENCHMARKS=OFF \
 #     -DLLVM_INCLUDE_EXAMPLES=OFF \
 #     -DLLVM_INCLUDE_DOCS=OFF \
-#     -DLLVM_ENABLE_BINDINGS=OFF \
-#     -DHAS_LOGF128=OFF
+#     -DLLVM_ENABLE_BINDINGS=OFF
 # /root/cmusee-linux-x64/bin/cmbuild -- make -j4 opt
 
 /root/cmusee-linux-x64/bin/cmusee --external --project-dir /root/llvm-project-llvmorg-22.1.8 -- /root/build/bin/opt -passes=default<O2> -S /root/sample.ll -o -
-
